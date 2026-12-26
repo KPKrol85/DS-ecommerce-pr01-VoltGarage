@@ -1,6 +1,25 @@
 # Changelog
 
-All significant changes to this project are documented in this file.
+All significant changes to VoltGarage are documented in this file.
+
+## Entry policy
+
+A change is significant when a future maintainer or the project owner would reasonably need to know that one of the following changed:
+
+- user-visible behavior, including meaningful UI, UX, or public content changes;
+- accessibility behavior or accessibility contracts;
+- build behavior, build guards, or npm scripts;
+- test infrastructure or verification tooling;
+- the dependency set;
+- deployment or hosting workflow;
+- PWA, service-worker, cache, or offline behavior;
+- architecture, sources of truth, or important project maintenance contracts.
+
+Judge by impact, not by file count. A small visual change is recorded when it affects behavior, accessibility, or a shared component contract. Editing a file alone does not justify an entry.
+
+Not recorded: improvement-report status updates and archiving, commit-only or tracking-document changes, temporary verification probes, minor internal documentation corrections, and isolated cosmetic adjustments without broader impact.
+
+For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add entries only when authorized within the approved task scope.
 
 ## [Unreleased]
 
@@ -132,5 +151,3 @@ All significant changes to this project are documented in this file.
 - Added regression coverage for the project disclosure content, continuation action, legal-link contract, acknowledgement persistence, and keyboard focus behavior, with responsive light and dark theme verification.
 - Verified the refined color and hero system across homepage, shop, contact, shared components, responsive breakpoints, both themes, focused theme tests, the full QA suite, and the production build.
 - Added exact logo-asset inventory coverage and verified the complete branding system across light, dark and no-JavaScript themes, responsive layouts, favicon and PWA packaging, Service Worker precaching, structured data, the full QA suite, and the production build.
-
-

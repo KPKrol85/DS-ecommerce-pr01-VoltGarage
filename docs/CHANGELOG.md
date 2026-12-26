@@ -66,6 +66,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Replaced the legacy VoltGarage branding with the approved vector logo system, using dedicated light and dark lockups in the header and footer and the approved symbol-only badge across favicon, PWA, install-prompt, project-modal, structured-data, and watermark contexts.
 - Migrated browser and PWA icon assets to badge-derived variants, including maskable-safe application icons, while removing obsolete duplicated raster-backed logo assets and substantially reducing the packaged branding payload.
 - Removed the generic `Produkt` entry from the SKLEP dropdown so product detail pages are reached through selected-product actions instead of global navigation.
+- Standardized the published contact details on `studio@kpcode.pl` and `+48 533 537 091` across the contact page, shared footer, legal documents, and project license.
 
 ### Security
 

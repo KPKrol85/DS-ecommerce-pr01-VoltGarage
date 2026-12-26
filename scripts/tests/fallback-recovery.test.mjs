@@ -174,7 +174,7 @@ test('fragment, mail, phone and external links keep their meaning on the fallbac
     const references = referencesIn(await render(file));
     for (const expected of [
       '#main',
-      'mailto:kontakt@kp-code.pl',
+      'mailto:studio@kpcode.pl',
       'tel:+48533537091',
       'https://kp-code.pl/',
     ]) {

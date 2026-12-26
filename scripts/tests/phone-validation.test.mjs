@@ -75,8 +75,7 @@ test('the actual contact and footer telephone labels pass both regex modes', () 
       .replaceAll('&nbsp;', '\u00a0')
       .trim()
   );
-  assert.ok(published.includes('533\u00a0537\u00a0091'));
-  assert.ok(published.includes('+48\u00a0533\u00a0537\u00a0091'));
+  assert.deepEqual(published, Array(2).fill('+48\u00a0533\u00a0537\u00a0091'));
   for (const { pattern } of pages) {
     for (const value of published) {
       assert.ok(new RegExp(pattern).test(value), value);

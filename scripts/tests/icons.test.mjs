@@ -253,7 +253,7 @@ for (const file of discoverHtml(root)) {
       assert.equal(uses.filter((m) => m[2] === name).length, file === 'pages/contact.html' ? 2 : 1);
     }
     assert.match(html, /href="tel:\+48533537091"/);
-    assert.match(html, /href="mailto:kontakt@kp-code.pl"/);
+    assert.match(html, /href="mailto:studio@kpcode.pl"/);
     assert.doesNotMatch(html, /linkedin/i);
   });
 }

@@ -42,7 +42,7 @@
         </ul>
       </div>
       <div class="footer-col footer-col--contact">
-        <h2>Kontakt</h2>
+        <h2>Kontakt z autorem</h2>
         <ul class="stacked">
           <li>
             <span
@@ -62,7 +62,8 @@
       </div>
     </div>
 
-    <nav class="footer-social" aria-label="Social media">
+    <nav class="footer-social" aria-labelledby="footer-social-label">
+      <span class="footer-social-label" id="footer-social-label">Profile autora projektu</span>
       <ul class="footer-social-list">
         <li>
           <a
@@ -123,6 +124,11 @@
       </ul>
     </nav>
     <div class="container footer-bottom">
+      <p class="footer-disclosure">
+        Demonstracyjna koncepcja sklepu z akcesoriami samochodowymi — projekt portfolio KP_Code
+        Digital Studio. Volt Garage jest fikcyjną marką, a prezentowane produkty, ceny i oferty mają
+        charakter przykładowy. Serwis nie realizuje rzeczywistych zamówień ani płatności.
+      </p>
       <small>
         &copy; <span data-current-year>2026</span> KP_Code Digital Studio | Wszelkie prawa
         zastrzeżone.
@@ -145,54 +151,3 @@
     <use href="#icon-chevron-up"></use>
   </svg>
 </button>
-
-<!-- Project Modal -->
-<div class="project-modal" data-project-modal hidden>
-  <div class="project-modal__backdrop" aria-hidden="true"></div>
-  <div
-    class="project-modal__panel"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="project-modal-title"
-    aria-describedby="project-modal-description"
-  >
-    <div class="project-modal__brand">
-      <img
-        class="project-modal__mark"
-        src="/assets/images/logo/logo-badge.svg"
-        alt=""
-        aria-hidden="true"
-        width="48"
-        height="48"
-        decoding="async"
-      />
-      <span class="project-modal__wordmark">VOLT GARAGE</span>
-    </div>
-    <h2 id="project-modal-title">Informacja o projekcie</h2>
-    <p id="project-modal-description">
-      Volt Garage to projekt demonstracyjny przygotowany przez
-      <a
-        class="project-modal__studio"
-        href="https://kp-code.pl/"
-        target="_blank"
-        rel="noopener noreferrer"
-        >KP_Code Digital Studio</a
-      >
-      jako przykładowa realizacja dla branży e-commerce i motoryzacyjnej. Serwis nie realizuje
-      rzeczywistych zamówień ani płatności.
-    </p>
-    <p class="project-modal__note">Szczegóły działania i zasady korzystania znajdziesz poniżej.</p>
-    <div class="project-modal__actions">
-      <button class="btn btn-accent project-modal__cta" type="button" data-project-accept>
-        Przejdź do serwisu
-      </button>
-    </div>
-    <div class="project-modal__links">
-      <a href="{{pagesPrefix}}privacy-policy.html">Polityka prywatności</a>
-      <span class="project-modal__separator" aria-hidden="true">•</span>
-      <a href="{{pagesPrefix}}cookies.html">Cookies</a>
-      <span class="project-modal__separator" aria-hidden="true">•</span>
-      <a href="{{pagesPrefix}}terms.html">Regulamin</a>
-    </div>
-  </div>
-</div>

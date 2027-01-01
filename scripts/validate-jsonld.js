@@ -5,28 +5,35 @@ const ROOT_DIR = process.cwd();
 const JSON_LD_REGEX =
   /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
 const PRODUCT_SCHEMA_SOURCE = 'js/features/products.js';
+const RUNTIME_SCHEMA_SOURCES = [PRODUCT_SCHEMA_SOURCE, 'js/ui/structured-data.js'];
 const PRODUCT_SCHEMA_REGEX = /['"]@type['"]\s*:\s*['"]Product['"]/;
 const SEARCH_ACTION_REGEX = /['"]@type['"]\s*:\s*['"]SearchAction['"]/;
 const ORGANIZATION_REGEX = /['"]@type['"]\s*:\s*['"]Organization['"]/;
+// VoltGarage is a fictional brand with a sample catalog, so no structured data may present it as
+// an active seller or its products as commercial offers.
+const COMMERCIAL_TYPES = [
+  'OnlineStore',
+  'OnlineBusiness',
+  'Store',
+  'LocalBusiness',
+  'Offer',
+  'AggregateOffer',
+];
+const COMMERCIAL_TYPE_REGEX = new RegExp(
+  `['"]@type['"]\\s*:\\s*['"](${COMMERCIAL_TYPES.join('|')})['"]`
+);
 
 const TEMPLATE_RULES = [
   {
     key: 'home',
     paths: ['index.html'],
-    requiredTypes: ['OnlineStore', 'WebSite'],
+    requiredTypes: ['WebSite'],
     disallowedTypes: ['Product', 'BreadcrumbList', 'ItemList'],
   },
   {
     key: 'product',
     paths: ['pages/product.html'],
-    disallowedTypes: [
-      'Product',
-      'BreadcrumbList',
-      'ItemList',
-      'OnlineStore',
-      'WebSite',
-      'Organization',
-    ],
+    disallowedTypes: ['Product', 'BreadcrumbList', 'ItemList', 'WebSite', 'Organization'],
     requireRuntimeProductSchema: true,
   },
 ];
@@ -123,6 +130,26 @@ function validateTemplateExpectations(filePath, types, rule) {
   return errors;
 }
 
+function validateDemonstrationScope(filePath, types) {
+  return COMMERCIAL_TYPES.filter((type) => types.has(type)).map(
+    (type) => `${filePath}: demonstration project must not declare commercial type "${type}".`
+  );
+}
+
+async function validateRuntimeDemonstrationScope() {
+  const errors = [];
+  for (const source of RUNTIME_SCHEMA_SOURCES) {
+    const content = await fs.readFile(path.join(ROOT_DIR, source), 'utf8');
+    const commercialType = content.match(COMMERCIAL_TYPE_REGEX)?.[1];
+    if (commercialType) {
+      errors.push(
+        `${source}: runtime schema must not declare commercial type "${commercialType}".`
+      );
+    }
+  }
+  return errors;
+}
+
 async function validateRuntimeProductSchema() {
   const productScriptPath = path.join(ROOT_DIR, PRODUCT_SCHEMA_SOURCE);
   const scriptContent = await fs.readFile(productScriptPath, 'utf8');
@@ -160,7 +187,7 @@ async function main() {
     const relPath = path.relative(ROOT_DIR, filePath).split(path.sep).join('/');
 
     const { errors: blockErrors, types } = validateJsonLdBlocks(relPath, content);
-    errors.push(...blockErrors);
+    errors.push(...blockErrors, ...validateDemonstrationScope(relPath, types));
 
     if (SEARCH_ACTION_REGEX.test(content)) {
       errors.push(`${relPath}: static JSON-LD must not include SearchAction.`);
@@ -174,6 +201,7 @@ async function main() {
   }
 
   errors.push(...(await validateRuntimeProductSchema()));
+  errors.push(...(await validateRuntimeDemonstrationScope()));
 
   if (errors.length > 0) {
     console.error('JSON-LD validation failed:');

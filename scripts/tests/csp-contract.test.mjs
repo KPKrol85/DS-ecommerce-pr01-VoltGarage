@@ -48,7 +48,7 @@ test('all rendered entries pass CSP after production emission, including theme p
     assert.match(content, /<head>[\s\S]*<script data-theme-preload>/);
   }
   assert.equal(bodies.size, 1, 'the currently intentional executable body is shared');
-  assert.deepEqual(dataTypes.sort(), ['OnlineStore', 'WebSite']);
+  assert.deepEqual(dataTypes, ['WebSite']);
 });
 
 // The shipped policy is what the browser enforces, so assert its text, not only that it validates.

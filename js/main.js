@@ -6,7 +6,6 @@ import { initReveal } from './ui/reveal.js';
 import { initScrollTop } from './ui/scroll-top.js';
 import { initFaq } from './ui/faq.js';
 import { initAccessibility } from './ui/accessibility.js';
-import { initProjectModal } from './ui/project-modal.js';
 import { initGlobalErrorHandling } from './core/errors.js';
 import { emit, events, on } from './core/events.js';
 import { injectBreadcrumbJsonLd } from './ui/structured-data.js';
@@ -263,7 +262,6 @@ const initApp = () => {
   // Przyczyna: przyciski są renderowane po async load produktów, więc selektor na starcie zwraca null.
   // Delegacja klików musi być podpięta zawsze, niezależnie od chwili renderu.
   runInitializer('initAddToCartButtons', initAddToCartButtons);
-  runInitializer('initProjectModal', initProjectModal);
   if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     runInitializer('initPwaPrompts', () => {
       const registrationPromise = navigator.serviceWorker

@@ -67,6 +67,10 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Migrated browser and PWA icon assets to badge-derived variants, including maskable-safe application icons, while removing obsolete duplicated raster-backed logo assets and substantially reducing the packaged branding payload.
 - Removed the generic `Produkt` entry from the SKLEP dropdown so product detail pages are reached through selected-product actions instead of global navigation.
 - Standardized the published contact details on `studio@kpcode.pl` and `+48 533 537 091` across the contact page, shared footer, legal documents, and project license.
+- Replaced the project-information modal and its stored acknowledgement with a permanent demonstration disclosure in the shared footer, available without JavaScript.
+- Attributed the published contact details, contact form, map, and social profiles to KP_Code Digital Studio, removing automotive-support and response-time promises.
+- Clarified the simulated checkout with a demonstration notice before the form fields and the `Złóż zamówienie testowe` action label.
+- Removed active-seller, commercial-offer, and author social-profile claims from structured data and aligned page descriptions with the demonstration scope.
 
 ### Security
 
@@ -83,6 +87,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added third-party notices and local SIL Open Font License 1.1 texts for the bundled Manrope and Space Grotesk font families, with aligned Polish and English README references.
 - Updated the README to document the timed PWA install-prompt collapse, session-scoped dismissal, collapsed install chip, and current storage contract.
 - Updated the Terms of Service, Privacy Policy, and Cookies Policy to the current KP_Code legal templates and aligned their disclosures with VoltGarage's actual demo, storage, PWA, Netlify Forms, and external-service behavior.
+- Updated the legal documents to remove the retired project acknowledgement and describe the current browser-storage behavior.
 
 ### Build and Tooling
 
@@ -92,6 +97,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Limited Service Worker font precaching to bundled WOFF2 assets so accompanying font license files are distributed without changing the existing runtime precache contract.
 - Raised the JavaScript linting baseline to `eslint:recommended`, expanding static analysis coverage while preserving the existing ESLint 8 configuration and adding one narrowly scoped exception for the intentional CSP control-character regex.
 - Added a GitHub Actions quality workflow that runs locked dependency installation, the canonical QA suite, and the production build on pushes to `main`, pull requests targeting `main`, and manual dispatch, while keeping deployment outside CI.
+- Extended JSON-LD validation to reject commercial store and offer types in static and runtime structured data.
 
 ### Fixed
 

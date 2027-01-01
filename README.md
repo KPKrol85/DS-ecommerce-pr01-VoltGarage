@@ -153,13 +153,12 @@ Implementacja zawiera konkretne mechanizmy dostępności, bez deklarowania forma
 - skip link do `#main`, semantyczne landmarki i natywne kontrolki,
 - nawigację rozwijaną z synchronizacją `aria-expanded`, obsługą `Escape` i klawiszy strzałek,
 - style `:focus-visible` i rozpoznawanie nawigacji klawiaturą,
-- focus trap i przywracanie fokusu dla modalu informacyjnego,
 - `prefers-reduced-motion` dla ograniczenia animacji,
 - stany `aria-busy`, regiony `aria-live` oraz formularze z `aria-invalid` i `aria-describedby`.
 
 ### SEO
 
-Dokumenty HTML zawierają tytuły, opisy, adresy canonical, metadane Open Graph i Twitter Cards. Strona główna udostępnia statyczne dane `OnlineStore` i `WebSite`, a JavaScript generuje `BreadcrumbList`, `ItemList` i `Product` zależnie od widoku. Repozytorium zawiera również `public/robots.txt`, `public/sitemap.xml` i obrazy social preview w `public/assets/images/og/`.
+Dokumenty HTML zawierają tytuły, opisy, adresy canonical, metadane Open Graph i Twitter Cards. Strona główna udostępnia statyczne dane `WebSite`, a JavaScript generuje `BreadcrumbList`, `ItemList` i `Product` zależnie od widoku. Repozytorium zawiera również `public/robots.txt`, `public/sitemap.xml` i obrazy social preview w `public/assets/images/og/`.
 
 Te mechanizmy opisują warstwę metadanych; nie stanowią deklaracji wyników pozycjonowania.
 
@@ -190,7 +189,7 @@ Repozytorium nie przechowuje w README aktualnych wyników Lighthouse ani Core We
 ### Dane i trwałość stanu
 
 - Katalog produktów pochodzi wyłącznie z `public/data/products.json`; aplikacja nie pobiera go z zewnętrznego API.
-- Koszyk (`volt_cart`), motyw (`vg_theme`), akceptacja modalu projektu i zakończona instalacja aplikacji (`vg_install_cta_dismissed`) są zapisywane lokalnie w przeglądarce.
+- Koszyk (`volt_cart`), motyw (`vg_theme`) i zakończona instalacja aplikacji (`vg_install_cta_dismissed`) są zapisywane lokalnie w przeglądarce.
 - Wybranie „Nie teraz” w zaproszeniu do instalacji zapisuje `vg_install_cta_session_dismissed` w `sessionStorage`, więc obowiązuje tylko do zamknięcia karty. Przy zablokowanym magazynie zapis jest pomijany bez błędu.
 - Formularz kontaktowy ma konfigurację Netlify Forms i po poprawnej walidacji korzysta z natywnego żądania `POST`.
 - Formularz checkoutu wyświetla lokalny komunikat powodzenia i resetuje pola. Nie zapisuje ani nie wysyła zamówienia i nie obsługuje płatności.
@@ -364,13 +363,12 @@ The implementation includes concrete accessibility mechanisms without claiming f
 - a skip link to `#main`, semantic landmarks, and native controls,
 - dropdown navigation with synchronized `aria-expanded`, `Escape`, and arrow-key handling,
 - `:focus-visible` styles and keyboard-navigation detection,
-- a focus trap and focus restoration for the informational modal,
 - `prefers-reduced-motion` behavior,
 - `aria-busy` states, `aria-live` regions, and forms using `aria-invalid` and `aria-describedby`.
 
 ### SEO
 
-The HTML documents contain titles, descriptions, canonical URLs, Open Graph metadata, and Twitter Cards. The homepage exposes static `OnlineStore` and `WebSite` data, while JavaScript generates `BreadcrumbList`, `ItemList`, and `Product` data for the relevant views. The repository also includes `public/robots.txt`, `public/sitemap.xml`, and social preview images in `public/assets/images/og/`.
+The HTML documents contain titles, descriptions, canonical URLs, Open Graph metadata, and Twitter Cards. The homepage exposes static `WebSite` data, while JavaScript generates `BreadcrumbList`, `ItemList`, and `Product` data for the relevant views. The repository also includes `public/robots.txt`, `public/sitemap.xml`, and social preview images in `public/assets/images/og/`.
 
 These mechanisms describe the metadata layer; they do not claim search-ranking results.
 
@@ -399,7 +397,7 @@ The repository does not record current Lighthouse or Core Web Vitals results in 
 ### Data and State Persistence
 
 - The product catalog comes exclusively from `public/data/products.json`; the application does not retrieve it from an external API.
-- The cart (`volt_cart`), theme (`vg_theme`), project-modal acceptance, and install-prompt dismissal are persisted locally in the browser.
+- The cart (`volt_cart`), theme (`vg_theme`), and install-prompt dismissal are persisted locally in the browser.
 - The contact form is configured for Netlify Forms and uses a native `POST` request after successful validation.
 - The checkout form displays a local success message and resets its fields. It does not persist or transmit an order and does not process payments.
 

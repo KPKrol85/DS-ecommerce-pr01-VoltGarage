@@ -127,13 +127,17 @@ test('the success page confirms a sent message, never an order', () => {
   assert.doesNotMatch(confirmation, /płatnoś|faktur/i);
 });
 
-test('any response window the success page states is one the contact page already publishes', () => {
-  const hours = (markup) => [...textContent(markup).matchAll(HOURS)].map(([, value]) => value);
-  const published = hours(mainOf(contact, CONTACT_DOCUMENT));
-  for (const promised of hours(successMain)) {
-    assert.ok(
-      published.includes(promised),
-      `the success page promises ${promised} h, which ${CONTACT_DOCUMENT} does not publish`
-    );
+test('the success page names the author as the recipient, not the fictional store', () => {
+  assert.match(textContent(successMain), /Odbiorcą wiadomości jest KP_Code Digital Studio/);
+});
+
+// The author commits to no response window, so neither end of the contact flow may state one.
+test('the contact page and the success page promise no response time', () => {
+  for (const [file, main] of [
+    [CONTACT_DOCUMENT, mainOf(contact, CONTACT_DOCUMENT)],
+    [SUCCESS_DOCUMENT, successMain],
+  ]) {
+    const windows = [...textContent(main).matchAll(HOURS)].map(([match]) => match);
+    assert.deepEqual(windows, [], `${file} promises a response time`);
   }
 });

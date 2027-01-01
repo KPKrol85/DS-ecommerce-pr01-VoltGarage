@@ -1,4 +1,3 @@
-export const STORE_ID = 'https://e-commerce-pr01-voltgarage.netlify.app/#store';
 export const WEBSITE_ID = 'https://e-commerce-pr01-voltgarage.netlify.app/#website';
 
 const getDocumentBase = () => document.baseURI;

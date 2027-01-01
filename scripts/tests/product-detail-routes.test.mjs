@@ -178,9 +178,12 @@ function assertRendersCatalogEntry(page, product) {
   assert.equal(ld.sku, product.id);
   assert.equal(ld.name, product.name);
   assert.equal(ld.url, productUrl);
-  assert.equal(ld.offers.url, productUrl);
-  assert.equal(ld.offers.price, product.price.toFixed(0));
+  assert.equal(ld.description, product.description);
+  assert.equal(ld.category, product.category);
   assert.deepEqual(ld.image, [`${ORIGIN}/${product.image}`]);
+  // The catalog is a demonstration: the visible sample price must not become a commercial offer.
+  assert.ok(!('offers' in ld), 'a sample product was published as a real offer');
+  assert.doesNotMatch(page.jsonLdText, /"(?:Offer|price|priceCurrency|seller)"|#store/);
   assert.ok(page.jsonLd('breadcrumb'), 'the page lost its breadcrumb structured data');
 }
 

@@ -622,7 +622,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
   }
-  .page--contact [data-contact-form] > :is(.section-title, .btn, [data-form-status]) {
+  .page--contact [data-contact-form] > :is(.section-title, .form-note, .btn, [data-form-status]) {
     grid-column: 1 / -1;
   }
   .page--contact [data-contact-form] .input-group:has(input[name='subject']),

@@ -19,10 +19,9 @@ const pageHeroSizes = ['640x400', '1280x800'];
 const pageHeroFamilies = ['shop', 'category', 'new-arrivals', 'promotions', 'contact', 'faq'];
 // The approved brand set: two theme lockups for the header and footer, the symbol-only badge for
 // compact marks, its outline variant — held with the set now that the page hero it watermarked
-// carries real artwork instead — and the square raster the storefront's JSON-LD names as the
-// organisation logo. The car-silhouette family this replaced shipped the same megabyte of
-// embedded PNG twice, and the worker precaches this whole directory, so an exact inventory is
-// what keeps that from creeping back.
+// carries real artwork instead — and the square raster of the same badge. The car-silhouette
+// family this replaced shipped the same megabyte of embedded PNG twice, and the worker precaches
+// this whole directory, so an exact inventory is what keeps that from creeping back.
 const logoDir = 'assets/images/logo';
 const logoFiles = [
   'logo-512.png',

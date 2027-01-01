@@ -100,7 +100,7 @@ const dropdownEntries = async (file, name) => {
 };
 
 // The headings are authored in sentence case and uppercased by .footer-col h2, so WSPARCIE and
-// KONTAKT are read here under the names the partial actually carries.
+// KONTAKT Z AUTOREM are read here under the names the partial actually carries.
 const footerColumn = async (file, heading) => {
   const markup = await render(file, FOOTER);
   const column = markup.match(
@@ -125,7 +125,7 @@ test('the Kontakt dropdown contains exactly the two approved destinations', asyn
 });
 
 // The footer repeats itself only if its two columns overlap: Wsparcie owns the routes a visitor
-// can follow, and Kontakt owns the line and the address those routes lead to.
+// can follow, and Kontakt z autorem owns the author's line and address those routes lead to.
 test('the footer support column holds the routes and the contact column the details', async () => {
   for (const file of DOCUMENTS) {
     const support = entriesIn(await footerColumn(file, 'Wsparcie'), file);
@@ -135,7 +135,7 @@ test('the footer support column holds the routes and the contact column the deta
       file
     );
 
-    const contact = await footerColumn(file, 'Kontakt');
+    const contact = await footerColumn(file, 'Kontakt z autorem');
     const hrefs = [...contact.matchAll(/href="([^"]*)"/g)].map(([, href]) => href);
     assert.ok(
       hrefs.some((href) => href.startsWith('tel:')),

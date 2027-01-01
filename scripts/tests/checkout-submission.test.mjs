@@ -17,6 +17,9 @@ const EMPTY_MESSAGE =
 const SUCCESS_MESSAGE =
   'Symulacja checkoutu zakończyła się pomyślnie. Zamówienie nie zostało wysłane ani zapisane.';
 const INVALID_MESSAGE = 'Uzupełnij wymagane pola i popraw zaznaczone błędy.';
+const DEMO_NOTICE =
+  'Zamówienie demonstracyjne. Użyj danych przykładowych. Formularz nie wysyła ani nie zapisuje ' +
+  'danych i nie realizuje rzeczywistego zakupu.';
 const populatedCart = JSON.stringify([{ id: 'emblem-carbon', qty: 1 }]);
 
 async function formMarkup(page, hook) {
@@ -46,6 +49,21 @@ test('source and rendered checkout have only a disabled submit control and a no-
     assert.ok(disclosure);
     assert.match(disclosure, /demonstrac[\s\S]*wymaga JavaScript/);
     assert.match(disclosure.replace(/\s+/g, ' '), /nie są wysyłane ani zapisywane/);
+  }
+});
+
+test('the demonstration notice precedes every checkout field and the action names a test order', async () => {
+  for (const form of await formMarkup('checkout', 'data-checkout-form')) {
+    const notice = form.match(/<p\b([^>]*)>\s*(Zamówienie demonstracyjne\.[\s\S]*?)<\/p>/);
+    assert.ok(notice, 'the checkout form carries its demonstration notice');
+    assert.equal(notice[2].replace(/\s+/g, ' ').trim(), DEMO_NOTICE);
+    assert.ok(
+      notice.index < form.search(/<(?:input|select|textarea|noscript)\b|@include/),
+      'the notice comes before the first field and outside noscript'
+    );
+    assert.doesNotMatch(notice[1], /\bhidden\b|aria-hidden|data-/, 'the notice is ungated');
+    const label = form.match(/<button\b[^>]*type="submit"[^>]*>([\s\S]*?)<\/button>/)[1];
+    assert.equal(label.trim(), 'Złóż zamówienie testowe');
   }
 });
 

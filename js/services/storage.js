@@ -42,7 +42,7 @@ const createSafeStorage = (resolveArea) => {
   };
 };
 
-// Persistent, cross-visit state: cart, theme, project terms, completed installation.
+// Persistent, cross-visit state: cart, theme, completed installation.
 export const safeStorage = createSafeStorage(() => window.localStorage);
 
 // State that must expire with the tab, such as declining the install invitation for this visit.

@@ -32,7 +32,6 @@ const order = [
   'initOfflineRetry',
   'injectBreadcrumbJsonLd',
   'initAddToCartButtons',
-  'initProjectModal',
   'register',
   'initPwaPrompts',
   'initCopyrightYear',
@@ -171,14 +170,10 @@ test('service worker rejection keeps existing logging and its handled registrati
   assert.deepEqual(app.reports, [{ source: 'init:ready', error: null }]);
 });
 
-test('missing selectors preserve gating while delegation and the project modal always initialize', (t) => {
+test('missing selectors preserve gating while cart delegation always initializes', (t) => {
   const app = mountApp(t, { selectors: false, production: false });
   app.start();
-  assert.deepEqual(app.calls, [
-    'initGlobalErrorHandling',
-    'initAddToCartButtons',
-    'initProjectModal',
-  ]);
+  assert.deepEqual(app.calls, ['initGlobalErrorHandling', 'initAddToCartButtons']);
 });
 
 test('a loading document defers bootstrap until DOMContentLoaded and initializes only once', (t) => {

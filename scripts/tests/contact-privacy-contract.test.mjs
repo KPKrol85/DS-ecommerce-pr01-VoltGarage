@@ -67,7 +67,10 @@ test('contact keeps its Netlify fields and required data categories covered by t
 });
 
 test('a static privacy disclosure and direct policy link immediately precede submission', () => {
-  const notice = form.match(/<p\b[^>]*>([\s\S]*?)<\/p>\s*<button\b[^>]*type="submit"/i)?.[1];
+  // Tempered so the match is the one paragraph beside the button, not every paragraph up to it.
+  const notice = form.match(
+    /<p\b[^>]*>((?:(?!<\/p>)[\s\S])*)<\/p>\s*<button\b[^>]*type="submit"/i
+  )?.[1];
   assert.ok(notice, 'a paragraph is adjacent to the submit button');
   assert.match(textContent(notice), /dane[^.]*obsłu(?:gi|dze) zapytania/i);
   const href = notice.match(/<a\b[^>]*href="([^"]+)"[^>]*>/)?.[1];

@@ -176,7 +176,7 @@ test('fragment, mail, phone and external links keep their meaning on the fallbac
       '#main',
       'mailto:studio@kpcode.pl',
       'tel:+48533537091',
-      'https://kp-code.pl/',
+      'https://github.com/KPKrol85',
     ]) {
       assert.ok(references.includes(expected), `${file}: "${expected}" was rewritten or lost`);
     }

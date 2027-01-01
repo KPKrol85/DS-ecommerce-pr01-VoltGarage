@@ -992,6 +992,23 @@ body:has(.install-cta[data-install-state='expanded']) .scroll-top {
   min-width: 0;
 }
 
+.form-note {
+  max-width: 76ch;
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-03);
+  line-height: var(--lh-03);
+}
+
+.form-note--boxed {
+  max-width: none;
+  padding: var(--space-03) var(--space-04);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+  color: var(--color-ink);
+}
+
 .form-row {
   display: grid;
   gap: var(--space-03);
@@ -1087,198 +1104,6 @@ body:has(.install-cta[data-install-state='expanded']) .scroll-top {
 .breadcrumbs a:hover,
 .breadcrumbs a:focus-visible {
   color: var(--color-ink);
-}
-
-/* Project Modal */
-
-.project-modal {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: var(--space-06);
-  z-index: 1200;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity var(--transition-base),
-    visibility var(--transition-base);
-}
-
-.project-modal__backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(9, 12, 18, 0.46);
-  backdrop-filter: blur(3px);
-}
-
-.project-modal.is-visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-.project-modal__panel {
-  position: relative;
-  max-width: 520px;
-  width: 100%;
-  max-height: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-07);
-  box-shadow: var(--shadow-md), var(--shadow-lg);
-  display: grid;
-  gap: var(--space-03);
-}
-
-.project-modal__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-03);
-  margin-bottom: var(--space-02);
-  padding-bottom: var(--space-03);
-  background: linear-gradient(
-      90deg,
-      var(--color-accent) 0 36px,
-      transparent 36px 42px,
-      color-mix(in srgb, var(--color-accent) 88%, transparent) 42px 70px,
-      transparent 70px 76px,
-      color-mix(in srgb, var(--color-accent) 76%, transparent) 76px 98px,
-      transparent 98px 104px,
-      color-mix(in srgb, var(--color-accent) 64%, transparent) 104px 121px,
-      transparent 121px 127px,
-      color-mix(in srgb, var(--color-accent) 52%, transparent) 127px 140px,
-      transparent 140px 146px,
-      color-mix(in srgb, var(--color-accent) 40%, transparent) 146px 156px
-    )
-    bottom left / 156px 2px no-repeat;
-}
-
-.project-modal__mark {
-  width: 34px;
-  height: auto;
-}
-
-.project-modal__wordmark {
-  font-family: var(--font-display);
-  font-size: var(--fs-04);
-  font-weight: var(--fw-03);
-  letter-spacing: var(--ls-04);
-  line-height: var(--lh-01);
-}
-
-.project-modal__panel h2 {
-  margin: 0;
-  font-size: var(--fs-07);
-  letter-spacing: var(--ls-01);
-}
-
-.project-modal__panel p {
-  margin: 0;
-  color: var(--color-ink-muted);
-}
-
-.project-modal__note {
-  font-size: var(--fs-03);
-}
-
-.project-modal__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-03);
-  margin-top: var(--space-03);
-}
-
-.project-modal__cta {
-  min-width: 200px;
-  height: 44px;
-  padding-inline: var(--space-06);
-}
-
-.project-modal__panel a {
-  color: var(--color-ink);
-  text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, var(--color-ink-muted) 45%, transparent);
-  text-underline-offset: 3px;
-  transition:
-    color var(--transition-fast),
-    text-decoration-color var(--transition-fast);
-}
-
-.project-modal__links a {
-  text-decoration-line: underline;
-}
-
-.project-modal__studio {
-  font-weight: var(--fw-02);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-modal__panel a:hover {
-    color: var(--color-accent-ink);
-    text-decoration-line: underline;
-    text-decoration-color: currentcolor;
-  }
-}
-
-.project-modal__panel a:focus-visible {
-  color: var(--color-accent-ink);
-  text-decoration-line: underline;
-  text-decoration-color: currentcolor;
-  border-radius: var(--radius-sm);
-}
-
-.project-modal__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-02) var(--space-03);
-  margin-top: var(--space-03);
-  padding-top: var(--space-04);
-  border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
-  font-size: var(--fs-03);
-  color: var(--color-ink-muted);
-}
-
-.project-modal__separator {
-  color: var(--color-border-strong);
-}
-
-.project-modal-open {
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .project-modal__panel {
-    transform: translateY(8px);
-    transition: transform var(--transition-base) var(--ease-out-5);
-  }
-  .project-modal.is-visible .project-modal__panel {
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 600px) {
-  .project-modal {
-    padding: var(--space-04);
-  }
-  .project-modal__panel {
-    padding: var(--space-05);
-  }
-  .project-modal__cta {
-    width: 100%;
-  }
-}
-
-@media (max-width: 359px) {
-  .project-modal__links {
-    gap: var(--space-02) var(--space-04);
-  }
-  .project-modal__separator {
-    display: none;
-  }
 }
 
 /* Tags */

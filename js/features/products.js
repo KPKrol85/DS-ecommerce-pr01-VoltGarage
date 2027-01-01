@@ -4,7 +4,6 @@ import { fetchProducts } from '../services/products.js';
 import { logError } from '../core/errors.js';
 import { productImageVariants } from '../core/product-images.js';
 import {
-  STORE_ID,
   injectBreadcrumbJsonLd,
   injectItemListJsonLd,
   resolvePageUrl,
@@ -283,6 +282,8 @@ export const initProductDetails = async () => {
     initReveal();
 
     const pageUrl = resolvePageUrl({ preferCanonical: false });
+    // Descriptive data only: the catalog is a demonstration, so the payload carries no Offer,
+    // price, or seller that would present a sample product as something on sale.
     const ld = {
       '@context': 'https://schema.org',
       '@type': 'Product',
@@ -296,15 +297,6 @@ export const initProductDetails = async () => {
       brand: {
         '@type': 'Brand',
         name: 'VOLT GARAGE',
-      },
-      offers: {
-        '@type': 'Offer',
-        url: canonicalUrl,
-        priceCurrency: 'PLN',
-        price: product.price.toFixed(0),
-        seller: {
-          '@id': STORE_ID,
-        },
       },
     };
 

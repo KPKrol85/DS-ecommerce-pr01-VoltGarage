@@ -667,9 +667,16 @@ main > section {
 
 .footer-social {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-start;
+  gap: var(--space-03) var(--space-04);
   padding-top: var(--space-08);
-  margin-inline: var(--space-02);
+}
+
+.footer-social-label {
+  color: color-mix(in srgb, var(--color-hero-text) 78%, transparent);
+  font-size: var(--fs-03);
 }
 
 .footer-social-list {
@@ -715,6 +722,14 @@ main > section {
   margin-top: var(--space-06);
   padding-top: var(--space-04);
   border-top: 1px solid color-mix(in srgb, var(--color-hero-text) 20%, transparent);
+}
+
+.footer-disclosure {
+  max-width: 96ch;
+  margin: 0 0 var(--space-04);
+  color: color-mix(in srgb, var(--color-hero-text) 78%, transparent);
+  font-size: var(--fs-03);
+  line-height: var(--lh-03);
 }
 
 .footer small {

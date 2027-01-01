@@ -1,7 +1,8 @@
 {
   "name": "volt-garage",
+  "version": "1.0.0",
   "private": true,
-  "description": "Static multi-page automotive accessories store demo by KP_Code Digital Studio",
+  "description": "A responsive automotive accessories store demonstration website built with Vite, vanilla HTML, CSS, and JavaScript.",
   "author": "Kamil Król — KP_Code Digital Studio",
   "license": "SEE LICENSE IN LICENSE.md",
   "repository": {

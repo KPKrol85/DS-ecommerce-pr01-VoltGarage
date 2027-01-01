@@ -6,7 +6,7 @@
 
 Volt Garage to demonstracyjny, statyczny front-end wielostronicowego sklepu z akcesoriami motoryzacyjnymi, przygotowany jako projekt portfolio KP_Code Digital Studio. Warstwa źródłowa korzysta z HTML, CSS oraz modułów Vanilla JavaScript, a katalog produktów jest renderowany z lokalnego pliku `public/data/products.json`.
 
-Projekt prezentuje interfejs katalogu, koszyka i checkoutu, ale nie jest aktywnym sklepem. Nie zawiera backendu sprzedażowego, kont użytkowników, płatności ani zapisu zamówień; wysłanie formularza checkoutu jest symulowane w przeglądarce. Formularz kontaktowy stanowi osobny przepływ skonfigurowany dla Netlify Forms.
+Volt Garage jest fikcyjną marką, a produkty, ceny i oferty mają charakter przykładowy; informuje o tym stała nota we wspólnej stopce. Projekt prezentuje interfejs katalogu, koszyka i checkoutu, ale nie jest aktywnym sklepem. Nie zawiera backendu sprzedażowego, kont użytkowników, płatności ani zapisu zamówień; wysłanie formularza checkoutu jest symulowane w przeglądarce. Formularz kontaktowy stanowi osobny przepływ skonfigurowany dla Netlify Forms, a jego adresatem jest autor projektu. Dane kontaktowe, mapa i profile społecznościowe w serwisie również należą do autora, KP_Code Digital Studio, a nie do fikcyjnego sklepu.
 
 ### Wersja online
 
@@ -16,7 +16,7 @@ Projekt prezentuje interfejs katalogu, koszyka i checkoutu, ale nie jest aktywny
 
 - Wielostronicowa nawigacja obejmująca stronę główną, katalog, szczegóły produktu, nowości, promocje, kolekcje, kontakt, koszyk, checkout, stronę FAQ / Pomoc oraz strony prawne.
 - Dynamiczne listy i szczegóły produktów z obsługą stanów ładowania, pustego wyniku i błędu.
-- Filtrowanie katalogu według kategorii i ceny, sortowanie oraz wyszukiwanie z podpowiedziami.
+- Filtrowanie katalogu według kategorii i ceny, sortowanie oraz wyszukiwanie z podpowiedziami; brak dopasowań sygnalizuje zerowy licznik wyników, bez osobnego komunikatu.
 - Koszyk w `localStorage`: dodawanie i usuwanie pozycji, zmiana ilości oraz obliczanie wartości produktów, dostawy i sumy.
 - Walidacja formularzy po stronie klienta z komunikatami pól i przenoszeniem fokusu do pierwszego błędu; formularz kontaktowy zachowuje natywną wysyłkę do Netlify Forms.
 - Jasny i ciemny motyw oparty na preferencji systemowej oraz ustawieniu zapisanym w `localStorage`.
@@ -37,14 +37,14 @@ Projekt prezentuje interfejs katalogu, koszyka i checkoutu, ale nie jest aktywny
 - Node.js `^20.19.0 || >=22.12.0` oraz npm,
 - Vite 8.2.2 jako system development/build/preview,
 - Prettier, ESLint, Stylelint i html-validate,
-- własne walidatory linków wewnętrznych, JSON-LD, zasobów obrazów produktów i pakietu produkcyjnego oraz testy kontraktu budowania,
+- własne walidatory linków wewnętrznych, JSON-LD, zasobów obrazów produktów i pakietu produkcyjnego oraz testy Node (`node --test`),
 - Lighthouse do testów smoke,
-- sharp, fast-glob i minimist w narzędziu optymalizacji obrazów.
+- sharp, fast-glob, minimist i chalk w narzędziu optymalizacji obrazów; fast-glob obsługuje również wykrywanie plików podczas budowania i walidacji pakietu.
 
 ### Architektura
 
 - Projekt pozostaje Vanilla HTML/CSS/JavaScript MPA. Vite 8.2.2 obsługuje development, build i preview, automatycznie wykrywając wszystkie 16 dokumentów HTML w katalogu głównym i `pages/`.
-- Wspólny renderer `scripts/html.mjs`, podłączony przez `scripts/vite-volt-garage.mjs`, rozwija `@include`, warunki i tokeny zarówno w trybie dev, jak i podczas budowania. Partiale `src/partials/header.html` i `src/partials/footer.html` pozostają źródłami; ich edycja przeładowuje stronę w dev. Brakujące lub niedozwolone include'y, cykle i nierozwiązane tokeny powodują błąd.
+- Wspólny renderer `scripts/html.mjs`, podłączony przez `scripts/vite-volt-garage.mjs`, rozwija `@include`, warunki i tokeny zarówno w trybie dev, jak i podczas budowania. Partiale `header.html`, `footer.html` i `phone-field.html` w `src/partials/` pozostają źródłami; ich edycja przeładowuje stronę w dev. Brakujące lub niedozwolone include'y, cykle i nierozwiązane tokeny powodują błąd.
 - `js/main.js` uruchamia moduły tylko dla elementów obecnych na bieżącej stronie. Funkcje katalogu i koszyka znajdują się w `js/features/`, dostęp do danych i pamięci w `js/services/`, a zachowania interfejsu w `js/ui/`. Współdzielony sprite ikon SVG pochodzi z modułu `icons.js` w katalogu głównym, montowanego w runtime przez `js/main.js`.
 - `public/data/products.json` jest kanonicznym źródłem katalogu, dostępnym pod `/data/products.json`. Fetch API pobiera dane z rewalidacją, a aplikacja przechowuje je w pamięci na czas bieżącej sesji strony.
 - `css/main.css` importuje warstwy z `css/partials/`. Vite przetwarza CSS i moduły JS, minifikuje je oraz aktualizuje odwołania w produkcyjnym HTML.
@@ -58,14 +58,15 @@ Projekt prezentuje interfejs katalogu, koszyka i checkoutu, ale nie jest aktywny
 ├── 404.html, offline.html, thank-you.html # Pozostałe główne dokumenty HTML
 ├── pages/                                 # 12 widoków sklepu, pomocy, kontaktu i stron prawnych
 ├── src/
-│   ├── partials/                          # Współdzielone partiale headera i footera
+│   ├── assets/images/                     # Niepublikowane źródła zdjęć produktów i grafik hero podstron
+│   ├── partials/                          # Współdzielone partiale headera, footera i pola telefonu
 │   └── sw.js                              # Kanoniczny Service Worker
 ├── css/
 │   ├── main.css                           # Kanoniczny entry CSS
 │   └── partials/                          # Warstwy stylów
 ├── js/
 │   ├── main.js                            # Entry modułów aplikacji
-│   ├── core/                              # Zdarzenia i obsługa błędów
+│   ├── core/                              # Zdarzenia, obsługa błędów i ścieżki wariantów obrazów
 │   ├── features/                          # Produkty, filtry i koszyk
 │   ├── services/                          # Dane produktów i bezpieczny dostęp do storage
 │   └── ui/                                # Nawigacja, motyw, dostępność, PWA i JSON-LD
@@ -78,13 +79,16 @@ Projekt prezentuje interfejs katalogu, koszyka i checkoutu, ale nie jest aktywny
 │   └── robots.txt, sitemap.xml            # Pliki statyczne serwisu
 ├── scripts/                               # Integracja Vite, renderer HTML, walidatory i testy
 ├── tools/image-optimizer/                 # Narzędzie generowania wariantów obrazów
+├── docs/                                  # Changelog, ustawienia projektu i archiwum audytów oraz planów
+├── .github/workflows/quality.yml          # Workflow jakości GitHub Actions
 ├── vite.config.mjs                        # Konfiguracja Vite MPA
 ├── dist/                                  # Generowany pakiet produkcyjny; ignorowany przez Git
 │   ├── build/                             # CSS/JS z hashem zawartości
 │   ├── .vite/manifest.json                # Manifest wyników Vite
 │   └── ...                                # HTML, kopie public/ i wygenerowany sw.js
 ├── package.json
-└── LICENSE.md
+├── LICENSE.md
+└── THIRD-PARTY-NOTICES.md
 ```
 
 ### Instalacja
@@ -127,10 +131,10 @@ npm run qa:smoke
 npm run qa:smoke:enforce
 ```
 
-- `npm run qa` sprawdza źródłowy HTML, JSON-LD, linki wewnętrzne, zasoby obrazów produktów (rastry oraz warianty AVIF/WebP), JavaScript, CSS oraz kontrakt budowania przez `qa:build`.
+- `npm run qa` sprawdza źródłowy HTML, JSON-LD, linki wewnętrzne, zasoby obrazów produktów (rastry oraz warianty AVIF/WebP), JavaScript, CSS oraz uruchamia testy Node przez `qa:build`.
 - `npm run format:check` weryfikuje formatowanie bez zapisu zmian.
-- `npm run qa:build` uruchamia testy Node dla renderera HTML i kontraktu pakietu; można je wykonać również osobno.
-- `npm run qa:package` sprawdza istniejący `dist/`, w tym trasy, odwołania do zasobów, hashowane bundle, manifesty i kopie plików publicznych. Ta sama walidacja jest automatyczną częścią `build`.
+- `npm run qa:build` uruchamia wszystkie testy Node z `scripts/tests/`; można je wykonać również osobno. Obejmują renderer HTML, kontrakt pakietu i CSP, koszyk, formularze, motyw, nawigację, FAQ, PWA, dane strukturalne oraz zasoby. Działają bez przeglądarki i nie są testami end-to-end.
+- `npm run qa:package` sprawdza istniejący `dist/`, w tym trasy, odwołania do zasobów, hashowane bundle, manifesty, kopie plików publicznych, zgodność HTML z CSP i brak pełnowymiarowych źródeł zdjęć produktów. Ta sama walidacja jest automatyczną częścią `build`.
 - `npm run qa:smoke` wykonuje świeży build, uruchamia Vite preview i audytuje stronę główną, katalog oraz stronę produktu przez zainstalowany Lighthouse. Domyślnie raportuje przekroczenia progów bez blokowania.
 - `npm run qa:smoke:enforce` używa tego samego zakresu, ale zwraca błąd po niespełnieniu skonfigurowanych progów. Oba tryby wymagają dostępnego Chrome/Chromium i wolnego portu preview.
 
@@ -140,11 +144,11 @@ GitHub Actions uruchamia workflow `Quality` ([.github/workflows/quality.yml](.gi
 
 ### Wdrożenie
 
-Kontrakt budowania w Netlify: polecenie `npm run build`, katalog publikacji `dist`, Node.js zgodny z `^20.19.0 || >=22.12.0`. `dist/` zawiera wszystkie strony, hashowane bundle, wygenerowany `sw.js` i kopie zasobów z `public/`, w tym `site.webmanifest`, `robots.txt`, `sitemap.xml`, `_headers` i `_redirects`.
+Kontrakt budowania w Netlify: polecenie `npm run build`, katalog publikacji `dist`, Node.js zgodny z `^20.19.0 || >=22.12.0`. `dist/` zawiera wszystkie strony, hashowane bundle, wygenerowany `sw.js` i kopie zasobów z `public/`, w tym `site.webmanifest`, `robots.txt`, `sitemap.xml`, `_headers` i `_redirects`. Repozytorium nie zawiera `netlify.toml`, więc ustawienia te nie są zapisane w konfiguracji wersjonowanej w repozytorium.
 
 Publiczna wersja demonstracyjna jest hostowana w Netlify. Źródłowy `public/_headers` definiuje politykę CSP, podstawowe nagłówki ochronne i cache, a `public/_redirects` kieruje nieznalezione ścieżki do `404.html`. Roczne cache `immutable` dotyczy wyłącznie `/build/*`; HTML, `/assets/*`, `/data/*`, manifest i Service Worker wymagają rewalidacji.
 
-Vite preview służy do lokalnej inspekcji pakietu i nie stosuje reguł Netlify z `_headers` ani `_redirects`. Dokumentacja opisuje konfigurację wdrożenia; nie potwierdza wdrożenia migracji ani działania nagłówków, przekierowań czy formularzy w Netlify. Repozytorium nie zawiera polecenia wdrożeniowego: wdrożenie pozostaje ręczne i poza GitHub Actions, gdzie workflow `Quality` prowadzi wyłącznie weryfikację jakości (CI).
+Vite preview służy do lokalnej inspekcji pakietu i nie stosuje reguł Netlify z `_headers` ani `_redirects`. Dokumentacja opisuje konfigurację wdrożenia; nie potwierdza wdrożenia bieżącej wersji ani działania nagłówków, przekierowań czy formularzy w Netlify. Repozytorium nie zawiera polecenia wdrożeniowego: wdrożenie pozostaje ręczne i poza GitHub Actions, gdzie workflow `Quality` prowadzi wyłącznie weryfikację jakości (CI).
 
 ### Dostępność
 
@@ -158,7 +162,7 @@ Implementacja zawiera konkretne mechanizmy dostępności, bez deklarowania forma
 
 ### SEO
 
-Dokumenty HTML zawierają tytuły, opisy, adresy canonical, metadane Open Graph i Twitter Cards. Strona główna udostępnia statyczne dane `WebSite`, a JavaScript generuje `BreadcrumbList`, `ItemList` i `Product` zależnie od widoku. Repozytorium zawiera również `public/robots.txt`, `public/sitemap.xml` i obrazy social preview w `public/assets/images/og/`.
+Dokumenty HTML zawierają tytuły, opisy, adresy canonical, metadane Open Graph i Twitter Cards. Strona główna udostępnia statyczne dane `WebSite`, a JavaScript generuje `BreadcrumbList`, `ItemList` i `Product` zależnie od widoku. Dane strukturalne celowo nie zawierają ofert, cen ani typów sprzedawcy, a `npm run validate:jsonld` wykrywa typy handlowe. Repozytorium zawiera również `public/robots.txt`, `public/sitemap.xml` i wspólny obraz social preview w `public/assets/images/og/`.
 
 Te mechanizmy opisują warstwę metadanych; nie stanowią deklaracji wyników pozycjonowania.
 
@@ -166,7 +170,7 @@ Te mechanizmy opisują warstwę metadanych; nie stanowią deklaracji wyników po
 
 `public/site.webmanifest`, dostępny pod `/site.webmanifest`, definiuje tryb `standalone`, ikony, skróty oraz zrzuty ekranu. `js/main.js` rejestruje `/sw.js` wyłącznie w buildzie produkcyjnym, z `updateViaCache: 'none'`. Moduł `js/ui/pwa-prompts.js` obsługuje zdarzenia instalacji, zmianę stanu online/offline i komunikat o dostępnej aktualizacji.
 
-Zaproszenie do instalacji pojawia się jako kompaktowa karta przy dolnej krawędzi (na desktopie po prawej stronie, na wąskich ekranach jako karta u dołu z marginesami bezpiecznego obszaru). Po około 30 sekundach bez decyzji karta zwija się do małego przycisku „VOLT APP”, który pozostaje widoczny i po kliknięciu lub aktywacji z klawiatury ponownie ją otwiera. Automatyczne zwinięcie nie jest odmową: odroczone zdarzenie instalacji pozostaje dostępne. Jeśli w momencie upływu czasu fokus znajduje się wewnątrz karty, zwinięcie czeka na opuszczenie komponentu. Wybranie „Nie teraz” ukrywa zaproszenie do końca bieżącej sesji przeglądarki; „Zainstaluj” uruchamia natywne okno instalacji przeglądarki.
+Zaproszenie do instalacji pojawia się jako kompaktowa karta przy dolnej krawędzi (na desktopie po prawej stronie, na wąskich ekranach jako karta u dołu z marginesami bezpiecznego obszaru). Po około 30 sekundach bez decyzji karta zwija się do małego przycisku „VOLT APP”, który pozostaje widoczny i po kliknięciu lub aktywacji z klawiatury ponownie ją otwiera. Automatyczne zwinięcie nie jest odmową: odroczone zdarzenie instalacji pozostaje dostępne. Jeśli w momencie upływu czasu fokus znajduje się wewnątrz karty, zwinięcie czeka na opuszczenie komponentu. Wybranie „Nie teraz” ukrywa zaproszenie do końca sesji bieżącej karty; „Zainstaluj” uruchamia natywne okno instalacji przeglądarki.
 
 Pierwsza instalacja i przejęcie kontroli nad stroną nie wymuszają przeładowania ani komunikatu o aktualizacji. Gdy otwarta strona jest już kontrolowana, nowy worker czeka, a aplikacja pokazuje powiadomienie o dostępnej wersji. Dopiero wybranie „Odśwież” uruchamia aktywację oczekującego workera; po przejęciu kontroli karta, w której wybrano tę akcję, przeładowuje się raz, aby użyć nowej wersji. Bez tej akcji strona nie przeładowuje się automatycznie.
 
@@ -191,17 +195,18 @@ Repozytorium nie przechowuje w README aktualnych wyników Lighthouse ani Core We
 - Katalog produktów pochodzi wyłącznie z `public/data/products.json`; aplikacja nie pobiera go z zewnętrznego API.
 - Koszyk (`volt_cart`), motyw (`vg_theme`) i zakończona instalacja aplikacji (`vg_install_cta_dismissed`) są zapisywane lokalnie w przeglądarce.
 - Wybranie „Nie teraz” w zaproszeniu do instalacji zapisuje `vg_install_cta_session_dismissed` w `sessionStorage`, więc obowiązuje tylko do zamknięcia karty. Przy zablokowanym magazynie zapis jest pomijany bez błędu.
-- Formularz kontaktowy ma konfigurację Netlify Forms i po poprawnej walidacji korzysta z natywnego żądania `POST`.
-- Formularz checkoutu wyświetla lokalny komunikat powodzenia i resetuje pola. Nie zapisuje ani nie wysyła zamówienia i nie obsługuje płatności.
+- Formularz kontaktowy ma konfigurację Netlify Forms i po poprawnej walidacji korzysta z natywnego żądania `POST`, kierującego do `/thank-you.html`.
+- Strona kontaktowa osadza mapę Google w elemencie `iframe`; jest to zewnętrzny zasób ładowany z `www.google.com`.
+- Formularz checkoutu wymaga JavaScriptu i niepustego koszyka; po poprawnej walidacji wyświetla lokalny komunikat powodzenia i resetuje pola. Nie zapisuje ani nie wysyła zamówienia i nie obsługuje płatności.
 
 Projekt nie implementuje bazy danych, uwierzytelniania, kont użytkowników ani synchronizacji między urządzeniami.
 
 ### Utrzymanie projektu
 
-- Zmiany wspólnego headera lub footera należy wprowadzać w `src/partials/`; Vite rozwija je w dev i podczas budowania.
+- Zmiany wspólnego headera, footera lub pola telefonu należy wprowadzać w `src/partials/`; Vite rozwija je w dev i podczas budowania.
 - Zmiany katalogu produktów należy wprowadzać w `public/data/products.json`; widoki produktów i dane strukturalne są budowane z tego źródła w runtime.
 - Build i walidatory odkrywają dokumenty przez `*.html` i `pages/**/*.html`. Po zmianie tras trzeba nadal zaktualizować linki, `public/sitemap.xml`, skróty w `public/site.webmanifest` oraz zakres smoke, jeśli dotyczy.
-- Pełnowymiarowe źródła zdjęć produktów znajdują się w niepublikowanym `src/assets/images/products/`. Służą do generowania pomniejszonych fallbacków JPG/PNG pod dotychczasowymi URL-ami w `public/assets/images/products/` oraz wariantów WebP/AVIF w `public/assets/images/_optimized/products/`. Pozostałe źródła obrazów pozostają w `public/assets/images/`. [Dokumentacja narzędzia](tools/image-optimizer/README.md) opisuje oba polecenia generowania; build kopiuje gotowe zasoby z `public/` i nie uruchamia optymalizatora.
+- Pełnowymiarowe źródła zdjęć produktów znajdują się w niepublikowanym `src/assets/images/products/`. Służą do generowania pomniejszonych fallbacków JPG/PNG pod dotychczasowymi URL-ami w `public/assets/images/products/` oraz wariantów WebP/AVIF w `public/assets/images/_optimized/products/`. Źródła PNG grafik hero podstron pozostają w niepublikowanym `src/assets/images/page-hero/`, a optymalizator tworzy ich warianty z plików JPG w `public/assets/images/page-hero/`. Pozostałe źródła obrazów znajdują się w `public/assets/images/`. [Dokumentacja narzędzia](tools/image-optimizer/README.md) opisuje oba polecenia generowania; build kopiuje gotowe zasoby z `public/` i nie uruchamia optymalizatora.
 - `dist/` jest generowanym wynikiem. Kanonicznymi źródłami pozostają HTML, `src/partials/`, `src/sw.js`, `css/main.css`, `css/partials/`, `js/main.js` wraz z importowanymi modułami oraz zasoby w `public/`.
 
 ### Licencja
@@ -216,7 +221,7 @@ Dołączone fonty podmiotów trzecich nie są objęte tą licencją i pozostają
 
 Volt Garage is a demonstrational, static front-end for a multi-page automotive accessories store, created as a KP_Code Digital Studio portfolio project. Its source layer uses HTML, CSS, and Vanilla JavaScript modules, while the product catalog is rendered from the local `public/data/products.json` file.
 
-The project presents catalog, cart, and checkout interfaces, but it is not an active store. It has no commerce backend, user accounts, payments, or order persistence; submitting the checkout form is simulated in the browser. The contact form is a separate flow configured for Netlify Forms.
+Volt Garage is a fictional brand, and its products, prices, and offers are samples; a permanent notice in the shared footer states this. The project presents catalog, cart, and checkout interfaces, but it is not an active store. It has no commerce backend, user accounts, payments, or order persistence; submitting the checkout form is simulated in the browser. The contact form is a separate flow configured for Netlify Forms and addressed to the project author. The contact details, map, and social profiles shown on the site likewise belong to the author, KP_Code Digital Studio, not to the fictional store.
 
 ### Live Version
 
@@ -226,7 +231,7 @@ The project presents catalog, cart, and checkout interfaces, but it is not an ac
 
 - Multi-page navigation covering the homepage, catalog, product details, new arrivals, promotions, collections, contact, cart, checkout, the FAQ / help page, and legal pages.
 - Dynamic product lists and details with loading, empty, and error states.
-- Catalog filtering by category and price, sorting, and search suggestions.
+- Catalog filtering by category and price, sorting, and search with suggestions; a zero result count signals no matches, without a separate message.
 - `localStorage` cart with item addition and removal, quantity updates, and product, shipping, and total calculations.
 - Client-side form validation with field feedback and focus transfer to the first error; the contact form preserves native submission to Netlify Forms.
 - Light and dark themes based on the system preference and a setting persisted in `localStorage`.
@@ -247,14 +252,14 @@ The project presents catalog, cart, and checkout interfaces, but it is not an ac
 - Node.js `^20.19.0 || >=22.12.0` and npm,
 - Vite 8.2.2 as the development/build/preview system,
 - Prettier, ESLint, Stylelint, and html-validate,
-- custom internal-link, JSON-LD, product-image-asset, and production-package validators, plus build-contract tests,
+- custom internal-link, JSON-LD, product-image-asset, and production-package validators, plus Node tests (`node --test`),
 - Lighthouse for smoke checks,
-- sharp, fast-glob, and minimist in the image optimization tool.
+- sharp, fast-glob, minimist, and chalk in the image optimization tool; fast-glob also handles file discovery during the build and package validation.
 
 ### Architecture
 
 - The project remains a Vanilla HTML/CSS/JavaScript MPA. Vite 8.2.2 handles development, build, and preview, automatically discovering all 16 HTML documents in the repository root and `pages/`.
-- The shared `scripts/html.mjs` renderer, integrated through `scripts/vite-volt-garage.mjs`, expands `@include`, conditionals, and tokens in both dev and production builds. The `src/partials/header.html` and `src/partials/footer.html` partials remain source files; editing them reloads the page in dev. Missing or disallowed includes, cycles, and unresolved tokens fail validation.
+- The shared `scripts/html.mjs` renderer, integrated through `scripts/vite-volt-garage.mjs`, expands `@include`, conditionals, and tokens in both dev and production builds. The `header.html`, `footer.html`, and `phone-field.html` partials in `src/partials/` remain source files; editing them reloads the page in dev. Missing or disallowed includes, cycles, and unresolved tokens fail validation.
 - `js/main.js` initializes modules only for elements present on the current page. Catalog and cart features live in `js/features/`, data and storage access in `js/services/`, and interface behavior in `js/ui/`. The shared SVG icon sprite comes from the root `icons.js` module, which `js/main.js` mounts at runtime.
 - `public/data/products.json` is the canonical catalog source, served at `/data/products.json`. The Fetch API retrieves it with revalidation, and the application holds it in memory for the current page session.
 - `css/main.css` imports layers from `css/partials/`. Vite processes CSS and JS modules, minifies them, and updates references in production HTML.
@@ -268,14 +273,15 @@ The project presents catalog, cart, and checkout interfaces, but it is not an ac
 ├── 404.html, offline.html, thank-you.html # Other root HTML documents
 ├── pages/                                 # 12 store, help, contact, and legal views
 ├── src/
-│   ├── partials/                          # Shared header and footer partials
+│   ├── assets/images/                     # Unpublished product photo and subpage hero masters
+│   ├── partials/                          # Shared header, footer, and phone-field partials
 │   └── sw.js                              # Canonical Service Worker
 ├── css/
 │   ├── main.css                           # Canonical CSS entry
 │   └── partials/                          # Style layers
 ├── js/
 │   ├── main.js                            # Application module entry
-│   ├── core/                              # Events and error handling
+│   ├── core/                              # Events, error handling, and image variant paths
 │   ├── features/                          # Products, filters, and cart
 │   ├── services/                          # Product data and safe storage access
 │   └── ui/                                # Navigation, theme, accessibility, PWA, and JSON-LD
@@ -288,13 +294,16 @@ The project presents catalog, cart, and checkout interfaces, but it is not an ac
 │   └── robots.txt, sitemap.xml            # Static site files
 ├── scripts/                               # Vite integration, HTML renderer, validators, and tests
 ├── tools/image-optimizer/                 # Image variant generation tool
+├── docs/                                  # Changelog, project settings, and audit and plan archives
+├── .github/workflows/quality.yml          # GitHub Actions quality workflow
 ├── vite.config.mjs                        # Vite MPA configuration
 ├── dist/                                  # Generated production package; ignored by Git
 │   ├── build/                             # Content-hashed CSS/JS
 │   ├── .vite/manifest.json                # Vite output manifest
 │   └── ...                                # HTML, public/ copies, and generated sw.js
 ├── package.json
-└── LICENSE.md
+├── LICENSE.md
+└── THIRD-PARTY-NOTICES.md
 ```
 
 ### Installation
@@ -337,10 +346,10 @@ npm run qa:smoke
 npm run qa:smoke:enforce
 ```
 
-- `npm run qa` checks source HTML, JSON-LD, internal links, product image assets (rasters and AVIF/WebP variants), JavaScript, CSS, and the build contract through `qa:build`.
+- `npm run qa` checks source HTML, JSON-LD, internal links, product image assets (rasters and AVIF/WebP variants), JavaScript, and CSS, and runs the Node tests through `qa:build`.
 - `npm run format:check` verifies formatting without writing changes.
-- `npm run qa:build` runs Node tests for the HTML renderer and package contract; it can also be run separately.
-- `npm run qa:package` checks the existing `dist/`, including routes, asset references, hashed bundles, manifests, and public-file copies. The same validation runs automatically as part of `build`.
+- `npm run qa:build` runs all Node tests in `scripts/tests/`; it can also be run separately. They cover the HTML renderer, the package and CSP contracts, the cart, forms, theme, navigation, FAQ, PWA, structured data, and assets. They run without a browser and are not end-to-end tests.
+- `npm run qa:package` checks the existing `dist/`, including routes, asset references, hashed bundles, manifests, public-file copies, HTML compliance with the CSP, and the absence of full-resolution product masters. The same validation runs automatically as part of `build`.
 - `npm run qa:smoke` creates a fresh build, starts Vite preview, and audits the homepage, catalog, and product page using the installed Lighthouse dependency. Threshold misses are reported without blocking by default.
 - `npm run qa:smoke:enforce` uses the same scope but returns a failure when configured thresholds are not met. Both modes require an available Chrome/Chromium installation and a free preview port.
 
@@ -350,11 +359,11 @@ GitHub Actions runs the `Quality` workflow ([.github/workflows/quality.yml](.git
 
 ### Deployment
 
-The Netlify build contract is `npm run build`, publish directory `dist`, and Node.js compatible with `^20.19.0 || >=22.12.0`. `dist/` contains every page, hashed bundles, the generated `sw.js`, and copies of resources from `public/`, including `site.webmanifest`, `robots.txt`, `sitemap.xml`, `_headers`, and `_redirects`.
+The Netlify build contract is `npm run build`, publish directory `dist`, and Node.js compatible with `^20.19.0 || >=22.12.0`. `dist/` contains every page, hashed bundles, the generated `sw.js`, and copies of resources from `public/`, including `site.webmanifest`, `robots.txt`, `sitemap.xml`, `_headers`, and `_redirects`. The repository contains no `netlify.toml`, so these settings are not stored in version-controlled configuration.
 
 The public demo is hosted on Netlify. Source `public/_headers` defines a CSP, baseline protective headers, and caching, while `public/_redirects` sends unresolved paths to `404.html`. One-year `immutable` caching applies only to `/build/*`; HTML, `/assets/*`, `/data/*`, the manifest, and the Service Worker must revalidate.
 
-Vite preview supports local package inspection and does not apply Netlify rules from `_headers` or `_redirects`. This documents deployment configuration; it does not confirm deployment of the migration or Netlify header, redirect, or form behavior. The repository does not contain a deployment command: deployment stays manual and outside GitHub Actions, where the `Quality` workflow performs quality verification (CI) only.
+Vite preview supports local package inspection and does not apply Netlify rules from `_headers` or `_redirects`. This documents deployment configuration; it does not confirm deployment of the current version or Netlify header, redirect, or form behavior. The repository does not contain a deployment command: deployment stays manual and outside GitHub Actions, where the `Quality` workflow performs quality verification (CI) only.
 
 ### Accessibility
 
@@ -368,13 +377,15 @@ The implementation includes concrete accessibility mechanisms without claiming f
 
 ### SEO
 
-The HTML documents contain titles, descriptions, canonical URLs, Open Graph metadata, and Twitter Cards. The homepage exposes static `WebSite` data, while JavaScript generates `BreadcrumbList`, `ItemList`, and `Product` data for the relevant views. The repository also includes `public/robots.txt`, `public/sitemap.xml`, and social preview images in `public/assets/images/og/`.
+The HTML documents contain titles, descriptions, canonical URLs, Open Graph metadata, and Twitter Cards. The homepage exposes static `WebSite` data, while JavaScript generates `BreadcrumbList`, `ItemList`, and `Product` data for the relevant views. Structured data deliberately contains no offers, prices, or seller types; `npm run validate:jsonld` checks for commercial types. The repository also includes `public/robots.txt`, `public/sitemap.xml`, and a shared social preview image in `public/assets/images/og/`.
 
 These mechanisms describe the metadata layer; they do not claim search-ranking results.
 
 ### PWA and Offline Support
 
 `public/site.webmanifest`, served at `/site.webmanifest`, defines `standalone` display mode, icons, shortcuts, and screenshots. `js/main.js` registers `/sw.js` only in production builds, with `updateViaCache: 'none'`. The `js/ui/pwa-prompts.js` module handles installation events, online/offline status changes, and update messaging.
+
+The install invitation appears as a compact card at the bottom edge (on the right on desktop, and as a bottom card with safe-area margins on narrow screens). After about 30 seconds without a decision, the card collapses into a small “VOLT APP” button, which stays visible and reopens the card when clicked or activated from the keyboard. Automatic collapse is not a refusal: the deferred installation event remains available. If focus is inside the card when the time elapses, the collapse waits until focus leaves the component. Choosing “Nie teraz” (Not now) hides the invitation for the rest of the current tab session; “Zainstaluj” (Install) opens the browser's native installation prompt.
 
 The first installation and acquisition of page control trigger neither a reload nor an update notification. While an open page is already controlled, a new worker waits and the app shows an update notification. Choosing “Odśwież” (Refresh) activates the waiting worker; once it takes control, the tab where the action was chosen reloads once to use the new version. Without that action, the page does not reload automatically.
 
@@ -397,18 +408,20 @@ The repository does not record current Lighthouse or Core Web Vitals results in 
 ### Data and State Persistence
 
 - The product catalog comes exclusively from `public/data/products.json`; the application does not retrieve it from an external API.
-- The cart (`volt_cart`), theme (`vg_theme`), and install-prompt dismissal are persisted locally in the browser.
-- The contact form is configured for Netlify Forms and uses a native `POST` request after successful validation.
-- The checkout form displays a local success message and resets its fields. It does not persist or transmit an order and does not process payments.
+- The cart (`volt_cart`), theme (`vg_theme`), and completed app installation (`vg_install_cta_dismissed`) are persisted locally in the browser.
+- Choosing “Nie teraz” (Not now) in the install invitation stores `vg_install_cta_session_dismissed` in `sessionStorage`, so it applies only until the tab is closed. When storage is blocked, the write is skipped without an error.
+- The contact form is configured for Netlify Forms and uses a native `POST` request to `/thank-you.html` after successful validation.
+- The contact page embeds a Google map in an `iframe`; this is an external resource loaded from `www.google.com`.
+- The checkout form requires JavaScript and a non-empty cart; after successful validation it displays a local success message and resets its fields. It does not persist or transmit an order and does not process payments.
 
 The project does not implement a database, authentication, user accounts, or cross-device synchronization.
 
 ### Project Maintenance
 
-- Shared header or footer changes belong in `src/partials/`; Vite expands them in dev and during the build.
+- Shared header, footer, or phone-field changes belong in `src/partials/`; Vite expands them in dev and during the build.
 - Catalog changes belong in `public/data/products.json`; product views and structured data are built from this source at runtime.
 - The build and validators discover documents through `*.html` and `pages/**/*.html`. Route changes still require updates to links, `public/sitemap.xml`, shortcuts in `public/site.webmanifest`, and the smoke scope where relevant.
-- Full-resolution product masters live in the unpublished `src/assets/images/products/`. They generate reduced JPG/PNG fallbacks at the existing URLs in `public/assets/images/products/` and WebP/AVIF variants in `public/assets/images/_optimized/products/`. Other image sources remain in `public/assets/images/`. The [tool documentation](tools/image-optimizer/README.md) describes both generation commands; the build copies prepared resources from `public/` and does not run the optimizer.
+- Full-resolution product masters live in the unpublished `src/assets/images/products/`. They generate reduced JPG/PNG fallbacks at the existing URLs in `public/assets/images/products/` and WebP/AVIF variants in `public/assets/images/_optimized/products/`. PNG masters for subpage hero artwork stay in the unpublished `src/assets/images/page-hero/`, while the optimizer creates their variants from the JPG files in `public/assets/images/page-hero/`. Other image sources remain in `public/assets/images/`. The [tool documentation](tools/image-optimizer/README.md) describes both generation commands; the build copies prepared resources from `public/` and does not run the optimizer.
 - `dist/` is generated output. The canonical sources remain the HTML documents, `src/partials/`, `src/sw.js`, `css/main.css`, `css/partials/`, `js/main.js` with its imported modules, and resources in `public/`.
 
 ### License
